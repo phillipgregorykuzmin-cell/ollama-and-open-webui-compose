@@ -33,8 +33,18 @@ services:
       - ollama
       - kokoro-tts
 
+  comfyui:
+    image: yanwk/comfyui-boot:latest
+    container_name: comfyui
+    ports:
+      - "8188:8188"
+    volumes:
+      - comfyui_data:/root/ComfyUI
+  
+
 volumes:
   ollama_data:
   open_webui_data:
+  comfyui_data:  
 
 
