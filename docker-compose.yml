@@ -8,11 +8,17 @@ services:
       - /dev/dri:/dev/dri
     group_add:
       - video
-      - "105" 
+      - "105"
     environment:
       - OLLAMA_VULKAN=1
     volumes:
       - ollama_data:/root/.ollama
+
+  kokoro-tts:
+    image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
+    container_name: kokoro-tts
+    ports:
+      - "8880:8880"
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
@@ -25,6 +31,7 @@ services:
       - open_webui_data:/app/backend/data
     depends_on:
       - ollama
+      - kokoro-tts
 
 volumes:
   ollama_data:
