@@ -20,6 +20,14 @@ services:
     ports:
       - "8880:8880"
 
+  whisper-stt:
+    image: ghcr.io/speaches-ai/speaches:latest-cpu
+    container_name: whisper-stt
+    ports:
+      - "8000:8000"
+    volumes:
+      - whisper_cache:/home/ubuntu/.cache/huggingface
+
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
@@ -32,6 +40,7 @@ services:
     depends_on:
       - ollama
       - kokoro-tts
+      - whisper-stt
 
   comfyui:
     image: yanwk/comfyui-boot:latest
@@ -46,5 +55,5 @@ volumes:
   ollama_data:
   open_webui_data:
   comfyui_data:  
-
+  whisper_cache:
 
