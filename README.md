@@ -61,6 +61,5 @@ All constructive feedback is appreciated.
 
 ---
 
-**Made with 🐳, YAML, and a mechanical keyboard.**
-
-                by phillynewcoder ;)
+**Made with 🐳, YAML, and a mechanical keyboard**
+            ***by phillynewcoder***
