@@ -2,15 +2,16 @@
 
 **Welcome to my first GitHub repository! Any recommendations, suggestions, and contributions are greatly appreciated.**
 
-This repository contains my Docker Compose configuration for a self-hosted AI environment. It currently consists of **four services**, with more potentially coming in future releases.
+This repository contains my Docker Compose configuration for a self-hosted AI environment. It currently consists of **five services**, with more potentially coming in future releases.
 
 ## ⚙️ Included Services
 
 | Service | Description |
 |---|---|
-| 🦙 Ollama | Runs and manages local large language models such as Qwen and Llama |
+| 🦙 Ollama | Runs and manages local large language models such as Qwen and Llama (configured with experimental Intel Vulkan GPU support) |
 | 💬 Open WebUI | Provides a ChatGPT-style interface for interacting with local AI models |
-| 🎙️ Kokoro TTS | An open-source, 82-million-parameter text-to-speech model |
+| 🎙️ Kokoro TTS | An open-source, 82-million-parameter text-to-speech model (`cpu` container) |
+| 🗣️ Whisper STT | Local speech-to-text transcription powered by Speaches (`latest-cpu` container) |
 | 🎨 ComfyUI | A node-based interface for building visual AI workflows and image-generation pipelines |
 
 ## ✨ Features
@@ -18,13 +19,21 @@ This repository contains my Docker Compose configuration for a self-hosted AI en
 - 🐳 Containerized using Docker Compose
 - 🧠 Local AI model management through Ollama
 - 💬 Browser-based AI interface
-- 🎙️ Text-to-speech integration
+- 🎙️ CPU-based text-to-speech integration
+- 🗣️ CPU-based speech-to-text transcription integration
 - 🎨 Visual AI workflow integration
 - 💾 Persistent Docker volumes
 - 🔧 Modular service architecture
-- 🖥️ Experimental Intel GPU acceleration configuration
+- 🖥️ Experimental Intel GPU acceleration configuration (with CPU fallbacks for audio services)
 
 ## 📋 Version History
+
+### 🗣️ Version 1.4 — Whisper STT Integration
+
+- Added Whisper STT (`speaches:latest-cpu`) as the fifth service.
+- Introduced CPU-based local speech-to-text transcription capabilities.
+- Added persistent Hugging Face cache storage (`whisper_cache`) for Whisper models.
+- Expanded the project into a five-service multimodal AI stack.
 
 ### 🚀 Version 1.3 — ComfyUI Integration
 
@@ -35,7 +44,7 @@ This repository contains my Docker Compose configuration for a self-hosted AI en
 
 ### 🎙️ Version 1.2 — Kokoro Integration
 
-- Added Kokoro TTS.
+- Added Kokoro TTS (`kokoro-fastapi-cpu`).
 - Expanded the stack to three services.
 
 ### 🧠 Version 1.0 — Initial Release
