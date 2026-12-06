@@ -1,0 +1,6 @@
+open webui: 3000 | localhost:3000
+ollama: 11434 | localhost:11434
+kokoro: 8880 | localhost:8880
+whisper: 8000 | localhost:8000
+comfyui: 8188 | localhost:8188
+(make sure to start them all first)
