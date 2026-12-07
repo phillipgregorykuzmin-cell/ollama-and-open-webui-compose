@@ -43,10 +43,15 @@ services:
       - whisper-stt
 
   comfyui:
-    image: yanwk/comfyui-boot:latest
+    image: yanwk/comfyui-boot:xpu
     container_name: comfyui
     ports:
       - "8188:8188"
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - video
+      - "105"
     volumes:
       - comfyui_data:/root/ComfyUI
   
